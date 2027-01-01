@@ -19,6 +19,8 @@ nonono: {
 },
 ```
 
+若要在重新載入後切換入門提示，可在設定中加入 `starterAnswerIds`，填入入門答案各自的存檔 ID。
+
 ## 更新共用程式
 
 共用檔案是 `index.html`、`script.js`、`style.css` 和 `others.html`。牌名比對、解答顯示與覆蓋、進度重設、分享及 Others 連結都在這裡維護。

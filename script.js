@@ -1,5 +1,5 @@
 const colorOrder = 'CWUBRGZAL';
-const { title, storageKey, initialFeedback, downloadName, nonono } = quizConfig;
+const { title, storageKey, initialFeedback, downloadName, nonono, starterAnswerIds = [] } = quizConfig;
 const nononoGuesses = new Set((nonono?.guesses ?? []).map(normalizeCardName));
 document.title = title;
 document.querySelector('h1').textContent = title;
@@ -29,6 +29,7 @@ if (nonono) {
   emblemImage.alt = nonono.imageAlt || '';
   emblemImage.hidden = !nonono.image;
   if (nonono.image) emblemImage.src = nonono.image;
+  emblemSpeech.querySelector('[aria-hidden]').textContent = Array(3).fill('No!').join(nonono.separator ?? ' ');
 }
 emblemDialog.addEventListener('cancel', (event) => event.preventDefault());
 const shareText = document.querySelector('#share-text');
@@ -312,6 +313,8 @@ if (answers.length > 0) {
   updateProgress();
   if (solved.size === answers.length) {
     feedback.textContent = 'You found every answer!';
+  } else if (starterAnswerIds.length > 0 && starterAnswerIds.every((id) => solved.has(id))) {
+    feedback.textContent = 'Input the Cardname';
   }
 }
 
